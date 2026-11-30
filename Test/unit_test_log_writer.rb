@@ -13,7 +13,7 @@ describe 'BBEditStyleLogWriter' do
   let( :current_dir ) { 'track/exercise' }
   let( :doc ) { File.basename @doc_path }
   subject {
-    BBEditStyleLogWriter.new{ | doc |
+    BBEditStyleLogWriter.new { | doc |
       log = File.basename doc, '.*'
       "{⏜⏝⏜} track #{log}.log"
     }

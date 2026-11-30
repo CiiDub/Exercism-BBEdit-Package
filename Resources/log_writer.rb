@@ -19,7 +19,7 @@ class BBEditStyleLogWriter
   def clean_whitespace( str )
     str
       .gsub( /^(.*?)\r(?!\n)/, '' )
-      .split( "\n" )
+      .lines( chomp: true )
       .map( &:strip )
       .reject( &:empty? )
       .join "\n"
@@ -28,15 +28,14 @@ class BBEditStyleLogWriter
   private
 
   def make_bbedit_style_output( dir, doc, message )
-    hrz_rule  = ->( char ) { ( 1..80 ).reduce( '' ) { | str, _i | str << char } }
     stamp     = Time.now.strftime '%b %e, %Y at %l:%M:%S %p'
     file_path = File.join( dir, doc ).sub( Dir.home, '~' )
     [
-      hrz_rule.call( '=' ),
+      '=' * 80,
       stamp,
       file_path,
-      hrz_rule.call( '-' ),
+      '-' * 80,
       message
-    ].join "\n"
+    ].join( "\n" )
   end
 end
