@@ -18,6 +18,9 @@ class BBEditStyleLogWriter
 
   def clean_whitespace( str )
     str
+      .dup
+      .force_encoding( 'UTF-8' )
+      .scrub
       .gsub( /^(.*?)\r(?!\n)/, '' )
       .lines( chomp: true )
       .map( &:strip )
