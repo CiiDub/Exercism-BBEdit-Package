@@ -4,7 +4,7 @@
 
 [Exercism](https://exercism.org) is a non-profit, community driven, site for learning programming. They have tracks for 71 languages last I checked. Every track provide a wealth of exercises *-a.k.a. lessons-* for you to learn that language. You can use just their website with a built-in text editor or edit the files locally with the help of their command line tools.
 
-This is a package to intrigate BBEdit with the Exercism website and command line tool.
+This is a package to integrate BBEdit with the Exercism website and command line tool.
 
 I’m in no way affiliated with Bare Bones or Exercism. I just did this for fun.
 
@@ -67,7 +67,7 @@ __Commands as They Should be Displayed__
  ⇡✌︎ Submit This Exercise
  ```
 
-You may use `rake unistall` to remove this package, no harm done.
+You may use `rake uninstall` to remove this package, no harm done.
 
 ## Usage
 ### To Begin With
@@ -101,7 +101,7 @@ You may use `rake unistall` to remove this package, no harm done.
 	If you’ve previously downloaded the exercise in question both download commands will provide you with options to just open the exercise or to overwrite it if you want a clean slate.
 
 > [!NOTE]
-> _Browser Support_: Adding support for any browser with and AppleScript library should be simple, I believe that included any Chromium browser. Firefox does not provide proper AppleScript support. I had implimented a Firefox *handler* using interface scripting. This was really hacky and created edge cases where the command would fail. So I pulled it out. After all, the *Download Exercise with Clipboard* works fine.
+> _Browser Support_: Adding support for any browser with and AppleScript library should be simple, I believe that included any Chromium browser. Firefox does not provide proper AppleScript support. I had implemented a Firefox *handler* using interface scripting. This was really hacky and created edge cases where the command would fail. So I pulled it out. After all, the *Download Exercise with Clipboard* works fine.
 
 - `⚖︎ Test This Exercise`
 
@@ -112,7 +112,7 @@ You may use `rake unistall` to remove this package, no harm done.
 	This will submit your solution and open the exercises’ page for you.
 	
 > [!TIP]
-> _Custom Key Commands_: `#! > Run` has a key command set to `⌘R` by defualt in BBEdit. I set `⌃R` to envoke `⚖︎ Test This Exercise`. The easiest way to do this is with BBEdit's script pallete.
+> _Custom Key Commands_: `#! > Run` has a key command set to `⌘R` by default in BBEdit. I set `⌃R` to envoke `⚖︎ Test This Exercise`. The easiest way to do this is with BBEdit's script pallete.
 
 ## Configuration
 
@@ -154,7 +154,7 @@ Now when your exercise passes it’s test it will tag it’s folder appropriatel
 Passing “off” to any of these rake tasks will deactivate them.
 
 > [!NOTE]
-> _About ZSH and Rake:_ ZSH's globing behavior messes with Rake's bracket syntax for receiving arguments. I recommend adding `alias rake="noglob rake"` to your `.zprofile` or `.zshrc` file. You might also set the `NOMATCH` zsh option as the folks at [Thoughbots](https://thoughtbot.com/blog/how-to-use-arguments-in-a-rake-task) did.
+> _About ZSH and Rake:_ ZSH's globbing behavior messes with Rake's bracket syntax for receiving arguments. I recommend adding `alias rake="noglob rake"` to your `.zprofile` or `.zshrc` file. You might also set the `NOMATCH` zsh option as the folks at [Thoughbots](https://thoughtbot.com/blog/how-to-use-arguments-in-a-rake-task) did.
 > 
 > Otherwise you will have to wrap all of rakes command arguments in quotes or escape globbing characters. This doesn’t effect the installation of the package but does effect the configuration commands.
 > 
