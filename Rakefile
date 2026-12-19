@@ -65,7 +65,7 @@ def remove_orphaned_items( project_items, install_dir: PACKAGE )
   Dir.chdir( installed_path ) do
     installed_items = FileList.new( '**/*' ).reject { | item | project_items.include? item }
     orphaned_files  = installed_items.reject { | item | File.directory? item }
-    orphaned_dirs   = installed_items.select { | item | File.directory? item }
+    orphaned_dirs   = installed_items.select { | item | File.directory? item }.sort_by( &:length ).reverse
     rm( orphaned_files, verbose: false ) + rmdir( orphaned_dirs, verbose: false )
   end
 end
@@ -182,7 +182,7 @@ namespace 'settings' do
 
   desc 'Set option to autosave open solution before submiting.'
   task :autosave_on_submit, [:on_off] do | _task, args |
-    on_off = String( args[:on_off] ).match?( /true|1|on/ ) ? '1' : 0
+    on_off = String( args[:on_off] ).match?( /true|1|on/i ) ? '1' : '0'
     set_it 'AutoSaveOnSubmit', on_off
     status = on_off.to_i.zero? ? 'off' : 'on'
     print_dash_header "Autosave on submit is #{status}."
@@ -190,7 +190,7 @@ namespace 'settings' do
 
   desc 'Set option to autosave open solution before testing.'
   task :autosave_on_test, [:on_off] do | _task, args |
-    on_off = String( args[:on_off] ).match?( /true|1|on/ ) ? '1' : 0
+    on_off = String( args[:on_off] ).match?( /true|1|on/i ) ? '1' : '0'
     set_it 'AutoSaveOnTest', on_off
     status = on_off.to_i.zero? ? 'off' : 'on'
     print_dash_header "Autosave on Test is #{status}."
@@ -214,7 +214,7 @@ namespace 'tests' do
   end
 end
 
-desc 'Set option to autosave open solution before testing.'
+desc 'Run both unit and integration tests.'
 task :tests do
   puts '****** Running Unit Tests ******'
   Rake::Task['tests:unit'].invoke
