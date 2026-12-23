@@ -53,16 +53,16 @@ This will create a BBEdit package in `'~/Library/Application Support/BBEdit/Pack
 __Commands as They Should be Displayed__
 
 ``` 
- ⎚ Open Exercise in Browser
+ Open Exercise in Browser
  
  ---
- ⇣✍︎ Download Exercise with Clipboard
+ Download Exercise with Clipboard
  
- ⇣⎙ Download Exercise with Browser
+ Download Exercise with Browser
  
  ---
  
- ⚖︎ Test This Exercise
+ Test This Exercise
  
  ⇡✌︎ Submit This Exercise
  ```
